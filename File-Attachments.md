@@ -7,6 +7,7 @@ Set `message.type` to `"file"` and include a `file` object:
 ```json
 {
   "type": "file",
+  "body": "Quarterly report",
   "file": {
     "data":      "<standard base64, no line breaks>",
     "mime_type": "application/pdf",
@@ -14,6 +15,11 @@ Set `message.type` to `"file"` and include a `file` object:
   }
 }
 ```
+
+`body` is optional for file attachments and is sent as the visible Matrix media
+caption. `formatted_body` is also supported for HTML-formatted captions, but it
+must be paired with `body`. When no caption is provided, matfix keeps the
+previous behavior and uses `filename` as the Matrix `body` fallback.
 
 Optional metadata fields for images and video:
 
