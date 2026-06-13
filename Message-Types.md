@@ -90,6 +90,7 @@ Upload and send a file, image, audio clip, or video. See [[File Attachments]] fo
 ```json
 {
   "type": "file",
+  "body": "Photo from the site visit",
   "file": {
     "data": "<base64-encoded bytes>",
     "mime_type": "image/png",
@@ -99,6 +100,11 @@ Upload and send a file, image, audio clip, or video. See [[File Attachments]] fo
   }
 }
 ```
+
+For media captions, set the top-level `body` field. Optional
+`formatted_body` may be used for an HTML-formatted caption when `body` is also
+provided. If `body` is omitted, matfix uses `file.filename` as the Matrix
+fallback body.
 
 ---
 
