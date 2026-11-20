@@ -14,7 +14,7 @@ Outbound webhook dispatching operates on a zero-database happy-path model:
 
 ## Configuration (`webhooks.yaml`)
 
-Webhook rules are configured in a standalone YAML file (default `webhooks.yaml`), referenced by `webhooks.file` in `config.yaml`.
+Webhook rules are configured in a standalone YAML file (default `webhooks.yaml`), referenced by `webhooks.file` in `config.yaml` (resolved relative to `config.yaml`, or as an absolute path).
 
 ```yaml
 webhooks:
