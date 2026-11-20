@@ -9,6 +9,7 @@ matfix runs as a long-lived daemon. On startup it:
 - Authenticates each configured Matrix account against its homeserver.
 - Starts one sync loop per account to receive inbound events.
 - Starts the outbound worker pool.
+- Starts the outbound webhook dispatcher and rule watcher.
 - Listens on two sockets:
   - **HTTP API** (default `:8080`) - message send, receive, and ask endpoints for application clients.
   - **Admin UNIX socket** (default `/run/matfix/admin.sock`) - key management and runtime inspection, accessible only to OS-privileged callers.

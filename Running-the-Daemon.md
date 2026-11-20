@@ -16,20 +16,21 @@ matfix --config /etc/matfix/matfix.yaml
 1. Load and validate configuration (fatal if invalid).
 2. Set up structured logging.
 3. Open the SQLite database and run forward-only migrations.
-4. Recover in-flight queue jobs (any job stuck in `sending` is reset to `queued`).
+4. Recover in-flight queue jobs (resets any message or webhook job stuck in `sending`).
 5. Start the event bus.
 6. Authenticate each configured account; start its sync loop and crypto subsystem.
    - If **all** accounts fail, the daemon exits with a non-zero code.
    - If **at least one** account is available, the daemon continues.
 7. Start the outbound worker pool.
 8. Start the correlation manager (subscribes to the event bus).
-9. Bind the admin UNIX socket.
-10. Bind the HTTP API server.
-11. Block on `SIGINT` / `SIGTERM`.
+9. Start the webhook manager (watcher and retry worker).
+10. Bind the admin UNIX socket.
+11. Bind the HTTP API server.
+12. Block on `SIGINT` / `SIGTERM`.
 
 ## Graceful shutdown
 
-On receiving a signal, matfix stops accepting new API requests, drains in-flight workers, stops sync loops, then closes the database.
+On receiving a signal, matfix stops accepting new API requests, drains in-flight send workers and webhook dispatches, stops sync loops, then closes the database.
 
 ## systemd unit example
 

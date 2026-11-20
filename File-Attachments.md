@@ -83,4 +83,4 @@ For attachments from **encrypted rooms**, `url` is null and `encrypted_file` is 
 
 ---
 
-**Previous:** [[Inbound Event Filters]] | **Next:** [[End-to-End Encryption]]
+**Previous:** [[Webhooks]] | **Next:** [[End-to-End Encryption]]

@@ -18,6 +18,7 @@ matfix is a persistent relay daemon that exposes a simple HTTP REST API over the
 ### Advanced Topics
 - [[Message Types]] - Supported message formats (text, HTML, reply, reaction, file, etc.)
 - [[Inbound Event Filters]] - Query language for filtering received events
+- [[Webhooks]] - Outbound event forwarding and retry queue
 - [[File Attachments]] - Sending and receiving files with size limits
 - [[End-to-End Encryption]] - E2EE support (Olm + Megolm)
 - [[Outbound Delivery Lifecycle]] - Message state transitions and retry policy

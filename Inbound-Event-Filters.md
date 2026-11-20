@@ -12,7 +12,7 @@ Each set filter has an `include` whitelist and an `exclude` blacklist. Both may 
 |---|---|---|
 | `sender_id` | `StringSetFilter` | Filter by sender Matrix ID (see applicability table) |
 | `room_id` | `StringSetFilter` | Filter by room ID |
-| `event_type` | `StringSetFilter` | Filter by internal event type string |
+| `event_type` | `StringSetFilter` | Filter by event type string (supports both internal types like `inbound.message` and standard Matrix types like `m.room.message`) |
 
 ```json
 { "sender_id": { "exclude": ["@spam:example.org"] } }
@@ -130,8 +130,8 @@ When events are returned (by `receive` or `ask`):
 }
 ```
 
-`timestamp` is Unix time in **milliseconds**. The `type` field corresponds to the internal event type strings used in `event_type` set filters (e.g. `"inbound.message"`, `"inbound.reaction"`, `"inbound.edit"`, `"inbound.redaction"`, `"inbound.membership"`, `"inbound.receipt"`).
+`timestamp` is Unix time in **milliseconds**. The `type` field corresponds to internal event type strings (e.g. `"inbound.message"`, `"inbound.reaction"`, `"inbound.edit"`, `"inbound.redaction"`, `"inbound.membership"`, `"inbound.receipt"`). Filter predicates also accept standard Matrix event type names (e.g. `"m.room.message"`).
 
 ---
 
-**Previous:** [[Message Types]] | **Next:** [[File Attachments]]
+**Previous:** [[Message Types]] | **Next:** [[Webhooks]]

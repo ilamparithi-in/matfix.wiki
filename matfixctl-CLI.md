@@ -93,6 +93,74 @@ matfixctl subscriptions
 
 Shows the number of active `ask` and `receive` long-poll subscriptions.
 
+## Webhooks
+
+Manage outbound webhook forwarding rules and retry queues.
+
+### List
+
+```sh
+matfixctl webhooks list
+```
+
+Displays a table with rule IDs, destination URLs, target room filters, and event type filters.
+
+### Inspect
+
+```sh
+matfixctl webhooks inspect <id>
+```
+
+Prints the full JSON definition of a single configured webhook rule.
+
+### Create or Update
+
+```sh
+matfixctl webhooks create -f <path-or-->
+```
+
+Reads a YAML or JSON file containing a single webhook rule definition (or `-` for stdin) and applies it atomically to `webhooks.yaml`.
+
+```sh
+matfixctl webhooks create -f webhook-deploy.yaml
+```
+
+### Delete
+
+```sh
+matfixctl webhooks delete <id>
+```
+
+Removes the rule from `webhooks.yaml` and unregisters it from memory.
+
+### Reload
+
+```sh
+matfixctl webhooks reload
+```
+
+Forces an immediate reload of `webhooks.yaml` from disk.
+
+### Queue Status
+
+```sh
+matfixctl webhooks queue
+```
+
+Shows counts of webhook jobs in `Sending`, `Failed (retrying)`, and `Dead Letter` states.
+
+### Redrive Dead-Letter Jobs
+
+Reschedule dead-lettered jobs for immediate retry:
+
+```sh
+# Redrive a single job by delivery ID
+matfixctl webhooks redrive <delivery-id>
+
+# Redrive all dead-lettered webhook deliveries
+matfixctl webhooks redrive-all
+```
+
 ---
 
 **Previous:** [[Admin Socket Routes]] | **Next:** [[Message Types]]

@@ -105,6 +105,110 @@ Return queue depth. Same response shape as [[API Routes#GET /v1/admin/queue]].
 
 Return active subscription counts. Same response shape as [[API Routes#GET /v1/admin/subscriptions]].
 
+## GET /webhooks
+
+List all active outbound webhook rules.
+
+### Response - 200 OK
+
+```json
+[
+  {
+    "id": "deploy-trigger",
+    "url": "http://127.0.0.1:9000/hooks/deploy",
+    "secret": "whsec_...",
+    "headers": { "Authorization": "Bearer token" },
+    "timeout": "10s",
+    "filter": {
+      "room_id": { "include": ["!ops:example.org"] },
+      "event_type": { "include": ["m.room.message"] },
+      "body_regex": "^!deploy"
+    },
+    "retry_policy": {
+      "max_retries": 5,
+      "initial_interval": "5s",
+      "max_interval": "5m"
+    }
+  }
+]
+```
+
+## POST /webhooks
+
+Create or update a webhook rule. Validates the rule, atomically updates `webhooks.yaml` on disk, and reloads in-memory rules immediately.
+
+### Request body
+
+JSON object with the same shape as a single rule entry in [GET /webhooks](#get-webhooks).
+
+### Response - 200 OK
+
+Returns the created/updated rule object.
+
+## GET /webhooks/{id}
+
+Get a single webhook rule by its ID. Returns `404 Not Found` if the rule does not exist.
+
+## DELETE /webhooks/{id}
+
+Remove a webhook rule by ID. Atomically updates `webhooks.yaml` on disk and reloads in-memory rules.
+
+### Response - 200 OK
+
+```json
+{ "deleted": true, "id": "deploy-trigger" }
+```
+
+## POST /webhooks/reload
+
+Force reload all webhook rules from disk (`webhooks.yaml`).
+
+### Response - 200 OK
+
+```json
+{ "reloaded": true, "count": 2 }
+```
+
+## GET /webhooks/queue
+
+Return depth counts for the durable webhook retry queue.
+
+### Response - 200 OK
+
+```json
+{
+  "failed": 3,
+  "sending": 1,
+  "dead_letter": 0
+}
+```
+
+| Field | Description |
+|---|---|
+| `failed` | Jobs waiting for their next exponential retry attempt |
+| `sending` | Jobs actively being dispatched by retry workers |
+| `dead_letter` | Jobs that exceeded max retries or received non-retryable 4xx responses |
+
+## POST /webhooks/queue/redrive/{id}
+
+Reschedule a dead-lettered webhook job for immediate retry attempt (resets state to `failed` and `retry_count` to 0).
+
+### Response - 200 OK
+
+```json
+{ "redriven": true, "id": "f47ac10b-..." }
+```
+
+## POST /webhooks/queue/redrive-all
+
+Reschedule all dead-lettered webhook jobs for immediate retry attempt.
+
+### Response - 200 OK
+
+```json
+{ "redriven": true, "count": 4 }
+```
+
 ---
 
 **Previous:** [[API Routes]] | **Next:** [[matfixctl CLI]]
