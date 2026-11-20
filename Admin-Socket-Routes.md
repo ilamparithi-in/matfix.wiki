@@ -101,6 +101,47 @@ Return account availability status. Same response shape as [[API Routes#GET /v1/
 
 Return queue depth. Same response shape as [[API Routes#GET /v1/admin/queue]].
 
+## GET /queue/dead-letter
+
+List dead-lettered outbound message jobs. Accepts optional query parameters `account_id` and `limit` (default: 50).
+
+### Response - 200 OK
+
+```json
+[
+  {
+    "id": "c1f7a4d2-0000-0000-0000-000000000000",
+    "account_id": "bot",
+    "room_id": "!ops:example.org",
+    "retry_count": 5,
+    "last_error": "M_FORBIDDEN: You are not a member of this room",
+    "idempotency_key": "send-req-1234",
+    "created_at": 1716600000000,
+    "updated_at": 1716600300000
+  }
+]
+```
+
+## POST /queue/redrive/{id}
+
+Reschedule a dead-lettered message job for immediate retry (resets state to `queued`, `retry_count` to 0, and clears `last_error`). Returns `404 Not Found` if the job does not exist or is not in `dead_letter`.
+
+### Response - 200 OK
+
+```json
+{ "redriven": true, "id": "c1f7a4d2-..." }
+```
+
+## POST /queue/redrive-all
+
+Reschedule all dead-lettered message jobs for immediate retry. Accepts an optional `account_id` query parameter to scope redriving to a single Matrix account.
+
+### Response - 200 OK
+
+```json
+{ "redriven": true, "count": 3 }
+```
+
 ## GET /subscriptions
 
 Return active subscription counts. Same response shape as [[API Routes#GET /v1/admin/subscriptions]].

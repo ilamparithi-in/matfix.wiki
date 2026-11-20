@@ -79,11 +79,36 @@ Shows the availability status of each configured Matrix account.
 
 ## Queue
 
+Inspect and manage the outbound message queue.
+
+### Status
+
 ```sh
 matfixctl queue
 ```
 
-Shows the count of outbound jobs in `queued`, `sending`, `failed`, and `dead_letter` states.
+Shows the count of outbound message jobs in `queued`, `sending`, `failed`, and `dead_letter` states.
+
+### Dead Letter Jobs
+
+```sh
+# List dead-lettered message jobs across all accounts
+matfixctl queue dead-letter
+
+# Filter by account ID or limit results
+matfixctl queue dead-letter --account bot --limit 20
+```
+
+### Redrive Dead-Letter Jobs
+
+```sh
+# Redrive a single message job by ID
+matfixctl queue redrive <job-id>
+
+# Redrive all dead-lettered message jobs (optionally by account)
+matfixctl queue redrive-all
+matfixctl queue redrive-all --account bot
+```
 
 ## Subscriptions
 

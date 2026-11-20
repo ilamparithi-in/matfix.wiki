@@ -53,17 +53,25 @@ Reduce the file size or pre-compress before submitting. The hard cap is enforced
 Check:
 
 1. `matfixctl queue` - are jobs stuck in `sending` (possible crash recovery issue)? Restart the daemon; it will reset them to `queued`.
-2. `matfixctl queue` - are jobs in `dead_letter`? All retries are exhausted. Inspect the database directly for error details.
+2. `matfixctl queue` - are jobs in `dead_letter`? All retries are exhausted. Check `matfixctl queue dead-letter` for error details.
 3. `matfixctl accounts` - is the target account available? Workers cannot deliver for unavailable accounts.
 4. Homeserver federation issues - the remote server may be temporarily unreachable. Jobs will retry automatically with exponential backoff.
 
 ## Dead-letter jobs
 
-Jobs in `dead_letter` have exhausted all configured retries. To investigate:
+Jobs in `dead_letter` have exhausted all configured retries. To investigate and resolve:
 
-1. Query the `outbound_queue` table in the SQLite database for the job's last error.
-2. Fix the underlying cause (homeserver unavailable, room access denied, etc.).
-3. There is no automatic dead-letter replay in v1; you may re-submit the message via the API with a new idempotency key.
+1. Run `matfixctl queue dead-letter` to view failed jobs and their last recorded error.
+2. Fix the underlying cause (homeserver unreachable, bot invited/joined to room, account token refreshed, etc.).
+3. Reschedule the job for immediate retry:
+   ```sh
+   # Redrive a single job by ID
+   matfixctl queue redrive <job-id>
+
+   # Redrive all dead-lettered message jobs (optionally by account)
+   matfixctl queue redrive-all
+   matfixctl queue redrive-all --account bot
+   ```
 
 ## Inbound events are not received
 
