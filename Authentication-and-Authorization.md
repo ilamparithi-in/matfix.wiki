@@ -6,7 +6,7 @@ All API routes (except `/health/*` and `/metrics`) require an API key passed in 
 Authorization: Bearer <api-key>
 ```
 
-API keys are managed exclusively through the admin UNIX socket (see [[Admin Socket Routes]]). They are never provisioned or returned through the HTTP API.
+API keys are managed exclusively through the admin UNIX socket or Windows named pipe (see [[Admin Socket Routes]]). They are never provisioned or returned through the HTTP API.
 
 ## Permissions
 

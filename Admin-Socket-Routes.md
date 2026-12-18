@@ -1,10 +1,15 @@
 # Admin Socket Routes
 
-The admin server binds to a UNIX domain socket (default `/run/matfix/admin.sock`). Access control is entirely OS-level: only users with read/write permission on the socket file can connect. There is no application-layer authentication.
+The admin server binds to a UNIX domain socket (default `/run/matfix/admin.sock` on Linux, `/tmp/matfix/admin.sock` on macOS) or a Windows named pipe (default `\\.\pipe\matfix-admin`). Access control is entirely OS-level:
+
+- **Linux / macOS:** UNIX socket file permissions (`0660`). Only users with read/write permission on the socket file can connect.
+- **Windows:** Protected SDDL security descriptor (`D:P`) granting access to `NT AUTHORITY\SYSTEM`, `BUILTIN\Administrators`, and the user account running `matfix`. If an explicit filesystem `.sock` path is configured on Windows, the same protected DACL is applied via NTFS security info.
+
+There is no application-layer authentication.
 
 All request and response bodies are JSON with the same error format as the HTTP API.
 
-Use `curl --unix-socket` or `matfixctl` to interact with the socket.
+Use `matfixctl` (or `curl --unix-socket` on Unix) to interact with the admin server.
 
 ```sh
 curl --unix-socket /run/matfix/admin.sock http://localhost/keys

@@ -1,6 +1,6 @@
 # matfixctl CLI
 
-`matfixctl` communicates with the daemon over the admin UNIX socket. It is the recommended way to manage API keys and inspect runtime state.
+`matfixctl` communicates with the daemon over the admin UNIX socket or Windows named pipe. It is the recommended way to manage API keys and inspect runtime state.
 
 ```sh
 matfixctl [--socket <path>] <command>
@@ -8,7 +8,7 @@ matfixctl [--socket <path>] <command>
 
 | Global flag | Default | Description |
 |---|---|---|
-| `--socket` | `/run/matfix/admin.sock` | Path to the admin socket |
+| `--socket` | `/run/matfix/admin.sock` (Linux) / `/tmp/matfix/admin.sock` (macOS) / `\\.\pipe\matfix-admin` (Windows) | Path to the admin socket or named pipe |
 
 ## Keys
 

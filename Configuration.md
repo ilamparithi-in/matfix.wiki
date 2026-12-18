@@ -19,6 +19,7 @@ database:
   path: /var/lib/matfix/matfix.db
 
 admin:
+  # Default: /run/matfix/admin.sock (Linux), /tmp/matfix/admin.sock (macOS), \\.\pipe\matfix-admin (Windows)
   socket_path: /run/matfix/admin.sock
 
 queue:
@@ -30,7 +31,10 @@ crypto:
 logging:
   level: info
   format: json
+  # file: ""  # Optional log file path (recommended for Windows Services)
 ```
+
+Relative paths for `database.path` (excluding `:memory:` and `file:` URIs), `logging.file`, and `webhooks.file` are resolved against the configuration file's directory. Missing parent directories for `database.path` and `logging.file` are created automatically on startup.
 
 ## Obtaining credentials
 
@@ -70,6 +74,7 @@ Each variable is checked only when set; unset variables leave the file value (or
 | `MATFIX_ADMIN_SOCKET_PATH` | `admin.socket_path` |
 | `MATFIX_LOGGING_LEVEL` | `logging.level` |
 | `MATFIX_LOGGING_FORMAT` | `logging.format` |
+| `MATFIX_LOGGING_FILE` | `logging.file` |
 | `MATFIX_OBSERVABILITY_METRICS_BIND` | `observability.metrics_bind` |
 | `MATFIX_OBSERVABILITY_HEALTH_PATH` | `observability.health_path` |
 | `MATFIX_WEBHOOKS_FILE` | `webhooks.file` |

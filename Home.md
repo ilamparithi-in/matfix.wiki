@@ -7,12 +7,12 @@ matfix is a persistent relay daemon that exposes a simple HTTP REST API over the
 ### Getting Started
 - [[Overview and Installation]] - What is matfix and how to build it
 - [[Configuration]] - Complete configuration reference
-- [[Running the Daemon]] - Startup, flags, and systemd setup
+- [[Running the Daemon]] - Startup, flags, systemd, and Windows Service setup
 
 ### API Reference
 - [[Authentication and Authorization]] - API key management and permissions
 - [[API Routes]] - HTTP endpoints (send, receive, ask, admin)
-- [[Admin Socket Routes]] - UNIX socket endpoints for key and queue management
+- [[Admin Socket Routes]] - Local IPC endpoints (UNIX socket / Windows named pipe) for key and queue management
 - [[matfixctl CLI]] - Command-line admin tool
 
 ### Advanced Topics

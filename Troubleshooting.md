@@ -90,15 +90,18 @@ Possible causes:
 
 The `undecryptable_handling: log` setting means events whose body cannot be decrypted will still appear in `receive` responses - check for a non-empty `event_id` but empty `body`.
 
-## Admin socket connection refused
+## Admin socket / named pipe connection refused
 
 - Check that the daemon is running.
-- Verify the socket path with `matfixctl --socket /path/to/admin.sock accounts`.
-- Check filesystem permissions on the socket file:
+- Verify the socket or pipe path:
+  - Linux/macOS: `matfixctl --socket /path/to/admin.sock accounts`
+  - Windows: `matfixctl.exe --socket \\.\pipe\matfix-admin accounts`
+- On Linux/macOS, check filesystem permissions on the socket file:
   ```sh
   ls -la /run/matfix/admin.sock
   ```
   The calling user must have read and write permission.
+- On Windows, run `matfixctl.exe` from an elevated Administrator prompt or under the same user account running `matfix.exe` (access is restricted by SDDL ACL to `SYSTEM`, `Administrators`, and the daemon's user SID). If the Windows Service fails to start, inspect `logging.file` or Windows Event Viewer (Application log, source `matfix`).
 
 ## Metrics endpoint is not available
 

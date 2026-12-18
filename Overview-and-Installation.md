@@ -12,7 +12,7 @@ matfix runs as a long-lived daemon. On startup it:
 - Starts the outbound webhook dispatcher and rule watcher.
 - Listens on two sockets:
   - **HTTP API** (default `:8080`) - message send, receive, and ask endpoints for application clients.
-  - **Admin UNIX socket** (default `/run/matfix/admin.sock`) - key management and runtime inspection, accessible only to OS-privileged callers.
+  - **Admin IPC endpoint** (default `/run/matfix/admin.sock` on Linux, `/tmp/matfix/admin.sock` on macOS, `\\.\pipe\matfix-admin` on Windows) - key management and runtime inspection, accessible only to OS-privileged callers.
 
 TLS termination is **not** handled by matfix. Place a reverse proxy (nginx, Caddy, etc.) in front of the HTTP API socket.
 
@@ -40,7 +40,14 @@ Two binaries are placed in `bin/`:
 | Binary | Purpose |
 |---|---|
 | `bin/matfix` | The relay daemon |
-| `bin/matfixctl` | Admin CLI that speaks to the daemon's UNIX socket |
+| `bin/matfixctl` | Admin CLI that speaks to the daemon's UNIX socket or Windows named pipe |
+
+On Windows (without `make`), build natively with:
+
+```powershell
+go build -tags goolm -o bin\matfix.exe .\cmd\matfix
+go build -tags goolm -o bin\matfixctl.exe .\cmd\matfixctl
+```
 
 ### Makefile targets
 
